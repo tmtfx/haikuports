@@ -181,6 +181,7 @@ index b5898822..1394e885 100644
 +#undef bool
  
  static const uint32 kMsgJoinTimeout = 'jnto';
+ static const uint32 kMsgJoinDialogDone = 'jgdn';
  static const char *kWPASupplicantKeyring = "wpa_supplicant";
 -- 
 2.45.2
