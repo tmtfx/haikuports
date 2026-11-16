@@ -11,9 +11,9 @@ COPYRIGHT="2003-2022 Jouni Malinen"
 LICENSE="BSD (2-clause)
 	GNU GPL v2"
 REVISION="5"
-srcGitRev="e5dabbda2e9dc0ac8465c78f9b7c12099964353f"
+srcGitRev="6eeff15947879b8dca84db7bd5f0610b0f839e8c"
 SOURCE_URI="https://github.com/tmtfx/wpa_supplicant/archive/$srcGitRev.tar.gz"
-CHECKSUM_SHA256="1426772e7e29a1788a3a40f6dac65199602305f82405065e3ac65d69aa6b40c3"
+CHECKSUM_SHA256="734627df0154b87a60546feeaf5daf4a3503ba4d2d469c25cecfa510dc44b847"
 SOURCE_DIR="wpa_supplicant-$srcGitRev"
 PATCHES="wpa_supplicant-2.11-security.patchset
 	wpa_supplicant-2.11-gcc2.patch
