@@ -44,7 +44,7 @@ BUILD_PREREQUIRES="
 	"
 
 defineDebugInfoPackage pocompanion \
-	$appsDir/POCompanion
+	$appsDir/POCompanion/POCompanion
 
 BUILD()
 {
@@ -54,6 +54,7 @@ BUILD()
 INSTALL()
 {
 	make install TARGET_DIR=$appsDir
+	mkdir -p $binDir
 	ln -sfn $appsDir/POCompanion/POCompanion $binDir/POCompanion
 	addAppDeskbarSymlink $appsDir/POCompanion/POCompanion
 }
