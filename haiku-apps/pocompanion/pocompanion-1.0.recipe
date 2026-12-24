@@ -20,7 +20,7 @@ SOURCE_DIR="POCompanion-$portVersion"
 ARCHITECTURES="x86_64"
 
 PROVIDES="
-	pocompanion = $portVersion
+	POCompanion = $portVersion
 	app:POCompanion = $portVersion
 	cmd:POCompanion
 	"
@@ -43,7 +43,7 @@ BUILD_PREREQUIRES="
 	cmd:xres
 	"
 
-defineDebugInfoPackage pocompanion \
+defineDebugInfoPackage POCompanion \
 	$appsDir/POCompanion/POCompanion
 
 BUILD()
