@@ -1,0 +1,61 @@
+SUMMARY="A native Haiku PO/POT editor for gettext translation files"
+DESCRIPTION="POCompanion is a gettext Portable Object editor, inspired by \
+HaiPO and rewritten from scratch in C++ against Haiku's native Interface \
+Kit (no Python, no polib, no translate-toolkit). \
+It covers the full PO/POT editing workflow: fuzzy and plural handling, \
+state filters, find/replace, PO metadata and header editing, automatic \
+backup and recovery, and .mo compilation via msgfmt. \
+It also includes live spellchecking, a local translation memory with \
+fuzzy matching (plus optional sync against a Weblate or Crowdin instance, \
+and bulk TMX import from Mozilla Pontoon), and a translation assistant \
+panel backed by a self-hosted LibreTranslate server."
+HOMEPAGE="https://github.com/tmtfx/POCompanion"
+COPYRIGHT="2026 Fabio Tomat (TmTFx)"
+LICENSE="MIT"
+REVISION="1"
+SOURCE_URI="https://github.com/tmtfx/POCompanion/archive/refs/tags/$portVersion.tar.gz"
+CHECKSUM_SHA256="3c47a985705cd49fdc40d9217ca523b0dab4eaaf52ba69058ec72ecd6492e0ef"
+SOURCE_DIR="POCompanion-$portVersion"
+
+ARCHITECTURES="x86_64"
+
+PROVIDES="
+	POCompanion = $portVersion
+	app:POCompanion = $portVersion
+	cmd:POCompanion
+	"
+REQUIRES="
+	haiku
+	lib:libenchant_2
+	lib:libsqlite3
+	cmd:curl
+	cmd:msgfmt
+	"
+
+BUILD_REQUIRES="
+	haiku_devel
+	devel:libenchant_2
+	devel:libsqlite3
+	devel:libssl >= 3
+	"
+BUILD_PREREQUIRES="
+	cmd:g++
+	cmd:make
+	cmd:xres
+	"
+
+defineDebugInfoPackage POCompanion \
+	$appsDir/POCompanion/POCompanion
+
+BUILD()
+{
+	make $jobArgs
+}
+
+INSTALL()
+{
+	make install TARGET_DIR=$appsDir
+	mkdir -p $binDir
+	ln -sfn $appsDir/POCompanion/POCompanion $binDir/POCompanion
+	addAppDeskbarSymlink $appsDir/POCompanion/POCompanion
+}
